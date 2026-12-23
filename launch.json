@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "اجرای مسیرینو",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.js",
+      "console": "integratedTerminal",
+      "serverReadyAction": { "pattern": "(http://127\\.0\\.0\\.1:[0-9]+)", "uriFormat": "%s", "action": "openExternally" }
+    }
+  ]
+}
