@@ -1,0 +1,28 @@
+.mc-launch,.mc-panel button{position:relative;overflow:hidden}
+.mc-launch{position:fixed;left:24px;bottom:24px;z-index:90;border:0;background:var(--primary);color:#fff;border-radius:16px;padding:14px 18px;font-weight:bold;box-shadow:0 8px 24px #6751e666}
+.mc-panel{position:fixed;left:24px;bottom:88px;z-index:95;width:390px;max-width:calc(100vw - 32px);height:min(580px,calc(100vh - 110px));height:min(580px,calc(100dvh - 110px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 25px 80px #29204738;display:flex;flex-direction:column;overflow:hidden}
+.mc-panel[hidden],.mc-panel [hidden]{display:none}
+.mc-head{display:flex;align-items:center;gap:8px;padding:13px 15px;background:linear-gradient(115deg,#4933b7,#7059eb);color:#fff}
+.mc-head div{flex:1}.mc-head strong{display:block;font-size:14px}.mc-head small{font-size:10px;color:#e3ddff}
+.mc-head button{border:0;background:#ffffff22;color:#fff;border-radius:8px;padding:7px 10px;font-size:12px}
+.mc-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:9px}
+.mc-msg{max-width:88%;padding:10px 13px;border-radius:14px;line-height:2;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;flex-shrink:0}
+.mc-msg.user{align-self:flex-start;background:var(--primary);color:#fff;border-bottom-right-radius:4px}
+.mc-msg.assistant{align-self:flex-end;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.mc-note{align-self:center;text-align:center;font-size:12px;line-height:2;color:var(--muted)}
+.mc-note.error{color:#a3344a;background:#fdeef1;padding:8px 12px;border-radius:10px}
+.mc-note button{display:block;margin:8px auto 0}
+.mc-form{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.mc-form textarea{font:inherit;flex:1;min-width:0;resize:none;height:46px;border:1px solid #e8e5f1;background:#faf9fd;border-radius:11px;padding:10px 12px;color:var(--ink)}
+.mc-form textarea:focus-visible{outline:3px solid #bcb0ff}
+.mc-form .primary{padding:10px 16px}.mc-form .primary:disabled{opacity:.5;cursor:default}
+.mc-foot{font-size:10px;color:var(--muted);text-align:center;padding:0 10px 9px;line-height:1.8}
+@media(max-width:760px){.mc-launch{left:14px;bottom:14px}.mc-panel{left:8px;right:8px;bottom:74px;width:auto;max-width:none;height:calc(100vh - 90px);height:calc(100dvh - 90px)}}
+.toast{bottom:92px;z-index:92}
+
+/* انیمیشن باز شدن چت و رسیدن پیام */
+.mc-panel:not([hidden]){animation:mcIn .28s cubic-bezier(.2,.75,.25,1) backwards;transform-origin:bottom left}
+.mc-msg.mc-new{animation:mcIn .3s ease backwards}
+.mc-launch{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.mc-launch:hover{transform:translateY(-2px)}
+@keyframes mcIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
